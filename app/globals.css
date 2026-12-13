@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { @apply bg-white text-slate-600 antialiased font-sans overflow-x-hidden; text-rendering: optimizeLegibility; }
+h1, h2, h3, h4 { @apply font-display text-plum; }
+@media (max-width: 767px) { body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); } }
+::selection { background: #FFB8CC; color: #2A1138; }
+:focus-visible { outline: 3px solid #E5336B; outline-offset: 3px; border-radius: 8px; }
+
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-5; }
+  .section { @apply py-16 md:py-24; }
+  .h2 { @apply font-semibold text-[1.9rem] sm:text-4xl md:text-[2.7rem] leading-[1.1] tracking-tight text-plum; }
+  /* 3D "pressable" buttons: a solid bottom edge that sinks when pressed */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition duration-150 hover:-translate-y-0.5 active:translate-y-[3px]; }
+  .btn-gold { @apply btn bg-rose text-white hover:bg-rose-deep shadow-[0_5px_0_0_#9C1642,0_16px_24px_-10px_rgba(229,51,107,.55)] active:shadow-[0_2px_0_0_#9C1642,0_6px_12px_-6px_rgba(229,51,107,.5)]; }
+  .btn-plum { @apply btn bg-plum text-white hover:bg-plum-700 shadow-[0_5px_0_0_#12061B,0_16px_24px_-10px_rgba(42,17,56,.55)] active:shadow-[0_2px_0_0_#12061B,0_6px_12px_-6px_rgba(42,17,56,.5)]; }
+  .btn-wa { @apply btn bg-[#25D366] text-white hover:bg-[#1ebe5b] shadow-[0_5px_0_0_#168A43,0_16px_24px_-10px_rgba(37,211,102,.5)] active:shadow-[0_2px_0_0_#168A43,0_6px_12px_-6px_rgba(37,211,102,.45)]; }
+  .btn-ghost { @apply btn border border-white/30 text-white hover:bg-white hover:text-plum shadow-[0_5px_0_0_rgba(255,255,255,.14)] active:shadow-[0_2px_0_0_rgba(255,255,255,.14)]; }
+  .btn-outline { @apply btn border border-plum/20 text-plum hover:bg-plum hover:text-white shadow-[0_5px_0_0_rgba(42,17,56,.12)] active:shadow-[0_2px_0_0_rgba(42,17,56,.12)]; }
+
+  /* stacked-paper slab: layered edges + soft floor shadow = a card with real thickness */
+  .slab { --tw-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 6px 0 -2px rgba(42,17,56,.07), 0 12px 0 -5px rgba(42,17,56,.045), 0 28px 40px -20px rgba(42,17,56,.28); --tw-shadow-colored: var(--tw-shadow); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+  .slab-dark { --tw-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 6px 0 -2px rgba(0,0,0,.22), 0 12px 0 -5px rgba(0,0,0,.14), 0 28px 40px -20px rgba(0,0,0,.5); --tw-shadow-colored: var(--tw-shadow); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+
+  /* 3D tilt (see components/Tilt.tsx) */
+  .tilt { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s cubic-bezier(.22,1,.36,1); }
+  .tilt[data-active="true"] { transition-duration: .12s; will-change: transform; }
+  .tilt-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; mix-blend-mode: soft-light; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.55), transparent 55%); }
+  .tilt[data-active="true"] > .tilt-glare { opacity: 1; }
+}
+
+@layer utilities {
+  /* scroll reveal: a slight 3D flip-up, staggered with --d */
+  .reveal { opacity: 0; transform: perspective(900px) rotateX(-10deg) translateY(26px); transition: opacity .7s ease, transform .9s cubic-bezier(.22,1,.36,1), box-shadow .5s, --tw-ring-color .5s; transition-delay: var(--d, 0ms); }
+  .reveal.in { opacity: 1; transform: none; }
+  .p3d { transform-style: preserve-3d; }
+  .z1 { transform: translateZ(14px); }
+  .z2 { transform: translateZ(28px); }
+  .z3 { transform: translateZ(56px); }
+  .z4 { transform: translateZ(84px); }
+  .zb1 { transform: translateZ(-16px); }
+  .zb2 { transform: translateZ(-34px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
