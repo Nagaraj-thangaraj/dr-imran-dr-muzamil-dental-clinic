@@ -18,7 +18,7 @@ export const testimonials = [
 ];
 export type Doctor = { id: string; name: string; title: string; call?: string; wa?: string; photo?: string; quals: string[] };
 export const doctors: Doctor[] = [
-  { id: "muzamil", name: "Dr. Muzamil Yousuf Dar", title: "Braces Specialist | RCT Specialist", call: "9596324046", wa: "9596324046", photo: "/dr-muzamil.webp",
+  { id: "muzamil", name: "Dr. Muzamil Yousuf Dar", title: "Braces Specialist | RCT Specialist", call: "9596324046", wa: "9596324046", photo: "/dr-muzamil-2.jpg",
     quals: ["BDS RUHS","FDS Endodontics ", "FDS Orthodontics and Dentofacial Orthopedics, Saveetha Dental College Chennai", ] },
  
   { id: "imran", name: "Dr. Imran", title: "BDS, MDS (OMFS), FDS",photo:"/Dr_Imran.jpeg",
